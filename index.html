@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مواظب — نظام إدارة الحضور والغياب للمدارس</title>
+  <meta name="description" content="مواظب — الخيار الأذكى للمدارس في المملكة العربية السعودية. نظام متكامل لإدارة الحضور والغياب وإشعار أولياء الأمور عبر الواتساب." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-50:  #f0fdf4;
+      --green-100: #dcfce7;
+      --green-200: #bbf7d0;
+      --green-500: #22c55e;
+      --green-600: #16a34a;
+      --green-700: #15803d;
+      --green-800: #166534;
+      --ink:       #0f172a;
+      --ink-soft:  #475569;
+      --ink-mute:  #64748b;
+      --line:      #e5e7eb;
+      --bg:        #f6fbf6;
+      --card:      #ffffff;
+      --danger:    #dc2626;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { height: 100%; }
+
+    body {
+      font-family: "Tajawal", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 0% 0%, #d6f5e0 0%, transparent 40%),
+        radial-gradient(circle at 100% 0%, #e6faec 0%, transparent 35%),
+        var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1200px, 92%);
+      margin-inline: auto;
+    }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 251, 246, 0.85);
+      backdrop-filter: saturate(140%) blur(10px);
+      border-bottom: 1px solid rgba(34, 197, 94, 0.12);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 0.85rem 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+    }
+    .brand-mark {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--green-100);
+      display: grid; place-items: center;
+      color: var(--green-700);
+      font-weight: 800;
+      font-size: 0.85rem;
+      border: 2px solid var(--green-200);
+    }
+    .brand-text { line-height: 1.15; }
+    .brand-text small {
+      display: block;
+      font-weight: 500;
+      color: var(--ink-mute);
+      font-size: 0.78rem;
+    }
+
+    nav.primary {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      margin-inline-start: auto;
+      flex-wrap: wrap;
+    }
+    nav.primary a {
+      padding: 0.45rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    nav.primary a:hover { background: var(--green-100); color: var(--green-800); }
+
+    .auth-actions { display: flex; gap: 0.5rem; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1.05rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.2s ease, background 0.2s ease;
+      font-family: inherit;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--green-600);
+      color: #fff;
+      box-shadow: 0 6px 16px -8px rgba(22, 163, 74, 0.6);
+    }
+    .btn-primary:hover { background: var(--green-700); }
+    .btn-outline {
+      background: #fff;
+      color: var(--green-700);
+      border-color: var(--green-200);
+    }
+    .btn-outline:hover { background: var(--green-50); }
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4rem 0 5rem;
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: var(--green-100);
+      color: var(--green-800);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+    h1.hero-title {
+      font-size: clamp(2rem, 4.6vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    h1.hero-title .accent { color: var(--green-700); }
+    .hero p.lead {
+      margin-top: 1.25rem;
+      max-width: 36rem;
+      color: var(--ink-soft);
+      font-size: 1.05rem;
+    }
+    .hero-cta {
+      margin-top: 2rem;
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    /* Stats card */
+    .stats-card {
+      background: linear-gradient(160deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 1px solid var(--green-200);
+      border-radius: 22px;
+      padding: 1.5rem;
+      box-shadow: 0 30px 60px -30px rgba(22, 101, 52, 0.25);
+    }
+    .stats-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--green-800);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .stats-pill {
+      background: rgba(255,255,255,0.7);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .stat {
+      background: #fff;
+      border-radius: 14px;
+      padding: 0.9rem 0.75rem;
+      text-align: center;
+      border: 1px solid rgba(34, 197, 94, 0.15);
+    }
+    .stat .n {
+      display: block;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--green-700);
+    }
+    .stat .l {
+      font-size: 0.78rem;
+      color: var(--ink-mute);
+      margin-top: 0.15rem;
+    }
+    .progress {
+      background: rgba(255,255,255,0.7);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      margin-bottom: 0.45rem;
+    }
+    .progress > span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--green-500), var(--green-700));
+      border-radius: 999px;
+    }
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--ink-mute);
+      margin-bottom: 0.85rem;
+    }
+    .stats-foot {
+      font-size: 0.78rem;
+      color: var(--green-800);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Section frame */
+    section.block {
+      padding: 4rem 0;
+    }
+    .panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 2.5rem;
+      box-shadow: 0 30px 60px -40px rgba(15, 23, 42, 0.18);
+    }
+    .panel h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 1.25rem;
+      color: var(--ink);
+    }
+    .panel h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .panel p { color: var(--ink-soft); margin-bottom: 0.85rem; }
+    .panel ul.notes {
+      list-style: none;
+      padding-inline-start: 0;
+    }
+    .panel ul.notes li {
+      position: relative;
+      padding-inline-start: 1.4rem;
+      color: var(--ink-soft);
+      margin-bottom: 0.45rem;
+    }
+    .panel ul.notes li::before {
+      content: "";
+      position: absolute;
+      inline-size: 8px;
+      block-size: 8px;
+      border-radius: 50%;
+      background: var(--green-500);
+      inset-inline-start: 0;
+      inset-block-start: 0.7rem;
+    }
+
+    /* About chips */
+    .about-chips {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .chip {
+      background: var(--green-50);
+      border: 1px solid var(--green-200);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .chip .k {
+      font-size: 0.78rem;
+      color: var(--ink-mute);
+      margin-bottom: 0.3rem;
+    }
+    .chip .v {
+      font-weight: 700;
+      color: var(--green-800);
+    }
+
+    /* Security badges */
+    .secure-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .secure {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+    .secure .t {
+      font-weight: 700;
+      color: var(--green-700);
+      font-size: 0.92rem;
+      margin-bottom: 0.25rem;
+    }
+    .secure .d {
+      font-size: 0.85rem;
+      color: var(--ink-mute);
+    }
+
+    /* Services grid */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .service-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.25rem;
+      transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .service-card:hover {
+      border-color: var(--green-300, #86efac);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px -20px rgba(22, 163, 74, 0.35);
+    }
+    .service-card .name {
+      font-weight: 800;
+      color: var(--green-800);
+      margin-bottom: 0.4rem;
+    }
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--ink-mute);
+      margin: 0;
+    }
+
+    /* Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .step {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.25rem;
+      position: relative;
+      background: #fff;
+    }
+    .step .num {
+      display: inline-block;
+      background: var(--green-100);
+      color: var(--green-800);
+      font-weight: 800;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      margin-bottom: 0.6rem;
+    }
+    .step .name { font-weight: 700; margin-bottom: 0.3rem; }
+    .step p { font-size: 0.9rem; color: var(--ink-mute); margin: 0; }
+
+    /* Subscription */
+    .sub-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+    .sub-hero {
+      background: linear-gradient(160deg, var(--green-600), var(--green-800));
+      color: #fff;
+      border-radius: 16px;
+      padding: 1.75rem;
+    }
+    .sub-hero .price-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      margin-bottom: 1rem;
+    }
+    .sub-hero .price {
+      font-size: 2.4rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    .sub-hero p {
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+    .sub-hero .pills {
+      display: flex; gap: 0.45rem; flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+    .sub-hero .pill {
+      background: rgba(255,255,255,0.18);
+      border-radius: 999px;
+      padding: 0.3rem 0.7rem;
+      font-size: 0.8rem;
+    }
+    .sub-side {
+      background: var(--green-50);
+      border: 1px solid var(--green-200);
+      border-radius: 16px;
+      padding: 1.25rem;
+    }
+    .sub-side h4 {
+      color: var(--green-800);
+      margin-bottom: 0.6rem;
+      font-size: 1rem;
+    }
+    .sub-side ul {
+      list-style: none;
+      padding: 0;
+    }
+    .sub-side li {
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.4rem 0;
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+      border-bottom: 1px dashed rgba(22, 101, 52, 0.18);
+    }
+    .sub-side li:last-child { border-bottom: 0; }
+    .sub-side li::before {
+      content: "✓";
+      color: var(--green-700);
+      font-weight: 800;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .contact-card {
+      background: var(--green-50);
+      border: 1px solid var(--green-200);
+      border-radius: 14px;
+      padding: 1.1rem;
+    }
+    .contact-card .k {
+      font-size: 0.78rem;
+      color: var(--green-800);
+      margin-bottom: 0.35rem;
+      font-weight: 700;
+    }
+    .contact-card .v {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Footer */
+    footer.site-footer {
+      padding: 2.5rem 0 3.5rem;
+      color: var(--ink-mute);
+      font-size: 0.88rem;
+      border-top: 1px solid rgba(34, 197, 94, 0.18);
+      margin-top: 3rem;
+      background: rgba(220, 252, 231, 0.35);
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      nav.primary { display: none; }
+      .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .services, .about-chips, .secure-grid, .contact-grid { grid-template-columns: 1fr 1fr; }
+      .steps, .sub-grid { grid-template-columns: 1fr; }
+      .panel { padding: 1.5rem; }
+    }
+    @media (max-width: 540px) {
+      .services, .about-chips, .secure-grid, .contact-grid, .stats-row { grid-template-columns: 1fr 1fr; }
+      .stat .n { font-size: 1.3rem; }
+      .topbar-inner { gap: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#home" class="brand">
+        <span class="brand-mark">م</span>
+        <span class="brand-text">
+          مواظب
+          <small>نظام الحضور والغياب</small>
+        </span>
+      </a>
+
+      <nav class="primary">
+        <a href="#home">الرئيسية</a>
+        <a href="#about">تعريف بالموقع</a>
+        <a href="#services">الخدمات</a>
+        <a href="#steps">خطوات التشغيل</a>
+        <a href="#subscribe">اشترك</a>
+        <a href="#contact">تواصل معنا</a>
+        <a href="#terms">الشروط</a>
+      </nav>
+
+      <div class="auth-actions">
+        <a href="login.html" class="btn btn-outline">تسجيل دخول</a>
+        <a href="login.html" class="btn btn-primary">إنشاء حساب</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">الخيار الأذكى للمدارس</span>
+          <h1 class="hero-title">
+            مواظب — <span class="accent">الخيار الأذكى للمدارس</span> في السعودية
+          </h1>
+          <p class="lead">
+            نظام متكامل لإدارة الحضور والغياب للطلاب والمعلمين، يربط المدرسة
+            بأولياء الأمور لحظياً عبر إشعارات الواتساب، ويحوّل الإجراءات
+            اليومية إلى تقارير دقيقة بضغطة زر.
+          </p>
+          <div class="hero-cta">
+            <a href="#subscribe" class="btn btn-primary">ابدأ الاشتراك الآن</a>
+            <a href="#services" class="btn btn-outline">استعرض الخدمات</a>
+          </div>
+        </div>
+
+        <aside class="stats-card" aria-label="نظرة عامة على الحضور">
+          <div class="stats-head">
+            <span>أداء الحضور لهذا الأسبوع</span>
+            <span class="stats-pill">حي</span>
+          </div>
+          <div class="stats-row">
+            <div class="stat"><span class="n">98%</span><span class="l">نسبة الحضور</span></div>
+            <div class="stat"><span class="n">3%</span><span class="l">نسبة الغياب</span></div>
+            <div class="stat"><span class="n">11%</span><span class="l">نسبة التأخر</span></div>
+          </div>
+          <div class="progress-row"><span>الحضور</span><span>98%</span></div>
+          <div class="progress"><span style="width:98%"></span></div>
+          <div class="progress-row"><span>إشعارات أولياء الأمور</span><span>تم الإرسال</span></div>
+          <div class="progress"><span style="width:100%"></span></div>
+          <div class="stats-foot">
+            <span>●</span>
+            <span>متصل وآمن — بيانات محفوظة في مراكز معتمدة</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="block" id="about">
+      <div class="container">
+        <div class="panel">
+          <h2>تعريف بالموقع</h2>
+          <p>
+            مواظب منصة سعودية متخصصة في إدارة الحضور والغياب للمدارس، تساعد الإدارات
+            المدرسية والمعلمين وأولياء الأمور على متابعة الموقف اليومي للطلاب بشكل
+            دقيق وفوري. صُمّم النظام ليتوافق مع احتياجات المدارس في المملكة العربية
+            السعودية، ويوفّر أدوات تسجيل الحضور، إدارة الفصول، إصدار التقارير،
+            والتواصل المباشر مع أولياء الأمور عبر الواتساب.
+          </p>
+          <p>
+            نُؤمن بأن أتمتة العمليات الإدارية اليومية تتيح للمعلم وقتاً أكبر للتعليم،
+            وتمنح الإدارة رؤية واضحة لأداء الطلاب، وتُطمئن ولي الأمر على ابنه
+            في وقت قياسي.
+          </p>
+
+          <div class="about-chips">
+            <div class="chip"><div class="k">الموقع</div><div class="v">المملكة العربية السعودية</div></div>
+            <div class="chip"><div class="k">طريقة العمل</div><div class="v">سحابي وآمن</div></div>
+            <div class="chip"><div class="k">اللغة</div><div class="v">عربي بالكامل</div></div>
+          </div>
+
+          <h3>مزايا الأمان</h3>
+          <div class="secure-grid">
+            <div class="secure">
+              <div class="t">تشفير TLS</div>
+              <div class="d">جميع الاتصالات مع الخادم مُشفّرة بالكامل.</div>
+            </div>
+            <div class="secure">
+              <div class="t">صلاحيات دقيقة</div>
+              <div class="d">كل دور (إدارة، معلم، ولي أمر) يرى ما يخصّه فقط.</div>
+            </div>
+            <div class="secure">
+              <div class="t">نسخ احتياطي يومي</div>
+              <div class="d">حفاظاً على البيانات من الفقد لأي سبب.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="block" id="services">
+      <div class="container">
+        <div class="panel">
+          <h2>الخدمات</h2>
+          <p>كل ما تحتاجه المدرسة لإدارة يومٍ دراسيٍ متكامل في منصّة واحدة.</p>
+          <div class="services">
+            <div class="service-card">
+              <div class="name">تسجيل الحضور</div>
+              <p>تسجيل حضور الطلاب وأولياء الأمور بسهولة وبأقل عدد من النقرات.</p>
+            </div>
+            <div class="service-card">
+              <div class="name">إدارة الفصول</div>
+              <p>إنشاء الفصول والشُعب وتوزيع الطلاب والمعلمين بأسلوب مرن.</p>
+            </div>
+            <div class="service-card">
+              <div class="name">إدارة المعلمين</div>
+              <p>إضافة المعلمين وربطهم بفصولهم ومتابعة حضورهم اليومي.</p>
+            </div>
+            <div class="service-card">
+              <div class="name">تنبيهات أولياء الأمور</div>
+              <p>إشعارات لحظية للوالدين عبر الواتساب عند الغياب أو التأخر.</p>
+            </div>
+            <div class="service-card">
+              <div class="name">التقارير اليومية</div>
+              <p>تقارير حضور تفصيلية للفصل أو المدرسة كاملة بضغطة زر.</p>
+            </div>
+            <div class="service-card">
+              <div class="name">أعذار الطلاب</div>
+              <p>استقبال أعذار الغياب من ولي الأمر ومراجعتها بصورة منظّمة.</p>
+            </div>
+            <div class="service-card">
+              <div class="name">استيراد وتصدير Excel</div>
+              <p>استيراد الطلاب وتصدير بيانات الحضور إلى ملفات Excel جاهزة.</p>
+            </div>
+            <div class="service-card">
+              <div class="name">تقارير PDF</div>
+              <p>تحميل تقارير الحضور والغياب جاهزة بصيغة PDF للطباعة والأرشفة.</p>
+            </div>
+            <div class="service-card">
+              <div class="name">البصمة</div>
+              <p>تكامل اختياري مع أجهزة البصمة لرصد الحضور والانصراف بدقة.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="block" id="steps">
+      <div class="container">
+        <div class="panel">
+          <h2>خطوات تشغيل النظام من البداية للنهاية</h2>
+          <p>أربع خطوات بسيطة ومدرستك تعمل على النظام خلال نفس اليوم.</p>
+          <div class="steps">
+            <div class="step">
+              <span class="num">الخطوة 1</span>
+              <div class="name">إنشاء المدرسة والإدارة الأساسية</div>
+              <p>تسجيل اسم المدرسة، إنشاء حساب المدير، وضبط البيانات الأساسية للمدرسة.</p>
+            </div>
+            <div class="step">
+              <span class="num">الخطوة 2</span>
+              <div class="name">إعداد الفصول والشُعب</div>
+              <p>إنشاء الفصول الدراسية وتقسيم الشُعب وتحديد عدد الطلاب لكل شعبة.</p>
+            </div>
+            <div class="step">
+              <span class="num">الخطوة 3</span>
+              <div class="name">ربط أولياء الأمور بالواتساب</div>
+              <p>إدخال أرقام أولياء الأمور لتفعيل الإشعارات اللحظية على الواتساب.</p>
+            </div>
+            <div class="step">
+              <span class="num">الخطوة 4</span>
+              <div class="name">المعلمون والانطلاق</div>
+              <p>إضافة المعلمين وربطهم بفصولهم وبدء تسجيل الحضور بشكل يومي.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subscription -->
+    <section class="block" id="subscribe">
+      <div class="container">
+        <div class="panel">
+          <h2>الاشتراك</h2>
+          <div class="sub-grid">
+            <div class="sub-hero">
+              <span class="price-tag">باقة المدرسة</span>
+              <div class="price">399 <span style="font-size:1rem;font-weight:500;">ر.س / سنوياً</span></div>
+              <p>اشتراك مواظب الآن وراقب الحضور بدقّة. يشمل جميع المزايا الأساسية للمدرسة.</p>
+              <div class="pills">
+                <span class="pill">طلاب غير محدودين</span>
+                <span class="pill">إشعارات واتساب</span>
+                <span class="pill">تقارير PDF</span>
+                <span class="pill">دعم فني</span>
+              </div>
+              <a href="#contact" class="btn btn-outline" style="background:#fff;color:var(--green-700);">ابدأ الاشتراك</a>
+            </div>
+            <div class="sub-side">
+              <h4>ما الذي ستحصل عليه</h4>
+              <ul>
+                <li>تسجيل حضور وغياب الطلاب يومياً</li>
+                <li>تنبيهات أولياء الأمور بشكل لحظي</li>
+                <li>تقارير شاملة بصيغة Excel و PDF</li>
+                <li>إدارة الفصول، المعلمين، والأعذار</li>
+                <li>استيراد بيانات الطلاب من Excel</li>
+                <li>تكامل اختياري مع أجهزة البصمة</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="block" id="contact">
+      <div class="container">
+        <div class="panel">
+          <h2>تواصل معنا</h2>
+          <p>جميع قنواتنا للاستفسارات والدعم الفني والاشتراك.</p>
+          <div class="contact-grid">
+            <div class="contact-card">
+              <div class="k">رقم الجوال</div>
+              <div class="v" dir="ltr" style="text-align:right;">0582091713</div>
+            </div>
+            <div class="contact-card">
+              <div class="k">البريد الإلكتروني</div>
+              <div class="v" dir="ltr" style="text-align:right;">hello@mwahdeb.com</div>
+            </div>
+            <div class="contact-card">
+              <div class="k">ساعات الدعم</div>
+              <div class="v">من الأحد إلى الخميس · 8 ص — 5 م</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Terms -->
+    <section class="block" id="terms">
+      <div class="container">
+        <div class="panel">
+          <h2>الشروط والأحكام</h2>
+          <p>
+            تجمع هذه الصفحة سياسة الخصوصية والشروط العامة لاستخدام منصة مواظب.
+            باستخدامك للنظام فإنك توافق على البنود التالية.
+          </p>
+
+          <h3>سياسة الخصوصية</h3>
+          <ul class="notes">
+            <li>يلتزم مواظب بحماية بيانات الطلاب وأولياء الأمور والمعلمين والمدرسة.</li>
+            <li>تُستخدم البيانات لأغراض إدارة الحضور والتواصل اللازم لتشغيل الخدمة فقط.</li>
+            <li>لا تُشارك أي بيانات مع أطراف خارجية إلا بموافقة المدرسة وللأغراض المُتّفق عليها.</li>
+            <li>يحق للمدرسة طلب حذف بياناتها بعد انتهاء الاشتراك.</li>
+          </ul>
+
+          <h3>الشروط والأحكام</h3>
+          <ul class="notes">
+            <li>يلتزم مستخدم النظام بالحفاظ على سرية بيانات الدخول وعدم مشاركتها.</li>
+            <li>يُمنع استخدام النظام لأي أغراض مخالفة للأنظمة المعمول بها في المملكة.</li>
+            <li>يحق لإدارة مواظب تعديل الشروط مع إشعار المشتركين بالتحديثات.</li>
+            <li>يبدأ الاشتراك من تاريخ التفعيل ويُجدَّد سنوياً ما لم تطلب المدرسة الإيقاف.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>© <span id="y">٢٠٢٦</span> مواظب · جميع الحقوق محفوظة</div>
+      <div>صُمّم لخدمة المدارس في المملكة العربية السعودية</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

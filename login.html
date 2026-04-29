@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مواظب — واجهة الدخول الموحدة</title>
+  <meta name="description" content="واجهة الدخول الموحدة لمنصة مواظب — للإدارة والمعلمين وأولياء الأمور." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-50:  #f0fdf4;
+      --green-100: #dcfce7;
+      --green-200: #bbf7d0;
+      --green-500: #22c55e;
+      --green-600: #16a34a;
+      --green-700: #15803d;
+      --green-800: #166534;
+      --ink:       #0f172a;
+      --ink-soft:  #475569;
+      --ink-mute:  #64748b;
+      --line:      #e5e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Tajawal", system-ui, sans-serif;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1rem;
+      background:
+        radial-gradient(circle at 0% 0%, #d6f5e0 0%, transparent 45%),
+        radial-gradient(circle at 100% 100%, #e6faec 0%, transparent 40%),
+        #f6fbf6;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+    .card {
+      width: min(440px, 100%);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 2rem 1.75rem 1.75rem;
+      box-shadow: 0 30px 60px -30px rgba(15, 23, 42, 0.18);
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .brand .mark {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: var(--green-100);
+      display: grid; place-items: center;
+      color: var(--green-700);
+      font-weight: 800;
+      border: 2px solid var(--green-200);
+      font-size: 1.1rem;
+    }
+    h1.school-name {
+      text-align: center;
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-top: 0.4rem;
+    }
+    .sub {
+      text-align: center;
+      color: var(--ink-mute);
+      font-size: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      background: var(--green-50);
+      border: 1px solid var(--green-200);
+      border-radius: 10px;
+      padding: 4px;
+      margin-bottom: 1rem;
+    }
+    .tab {
+      background: transparent;
+      border: 0;
+      font: inherit;
+      padding: 0.55rem 0.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--green-800);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .tab.active {
+      background: var(--green-600);
+      color: #fff;
+    }
+    .id-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      background: #f1f5f9;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 4px;
+      margin-bottom: 0.85rem;
+    }
+    .id-tab {
+      background: transparent;
+      border: 0;
+      font: inherit;
+      padding: 0.5rem 0.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--ink-soft);
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .id-tab.active {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 1px 0 rgba(15,23,42,0.05);
+    }
+    .field {
+      margin-bottom: 0.7rem;
+    }
+    .field input {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    .field input:focus {
+      outline: 2px solid var(--green-200);
+      border-color: var(--green-500);
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 10px;
+      font: inherit;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-primary {
+      background: var(--green-600);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--green-700); }
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--ink);
+      border-color: var(--line);
+      margin-top: 0.55rem;
+    }
+    .forgot {
+      text-align: center;
+      margin-top: 0.8rem;
+      font-size: 0.85rem;
+      color: var(--ink-mute);
+    }
+    .forgot a { color: var(--green-700); text-decoration: none; }
+    .hint {
+      margin-top: 1rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--green-800);
+      background: var(--green-50);
+      border: 1px dashed var(--green-200);
+      border-radius: 10px;
+      padding: 0.55rem 0.6rem;
+    }
+    .back {
+      display: block;
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--ink-mute);
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <div class="brand">
+      <div class="mark">م</div>
+    </div>
+    <h1 class="school-name">ثانوية عرقة</h1>
+    <div class="sub">واجهة الدخول الموحدة</div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" type="button">دخول الإدارة</button>
+      <button class="tab" type="button">دخول المعلم</button>
+      <button class="tab" type="button">أولياء الأمور</button>
+    </div>
+
+    <div class="id-tabs">
+      <button class="id-tab active" type="button">رقم الهاتف</button>
+      <button class="id-tab" type="button">اسم المستخدم</button>
+      <button class="id-tab" type="button">البريد الإلكتروني</button>
+    </div>
+
+    <form onsubmit="event.preventDefault();">
+      <div class="field">
+        <input type="tel" placeholder="رقم الهاتف (مثال: 0501234567)" />
+      </div>
+      <div class="field">
+        <input type="password" placeholder="كلمة المرور" />
+      </div>
+      <button type="submit" class="btn btn-primary">تسجيل الدخول</button>
+      <button type="button" class="btn btn-secondary">إنشاء حساب</button>
+    </form>
+
+    <div class="forgot"><a href="#">نسيت كلمة المرور؟</a></div>
+
+    <div class="hint">تسجيل الدخول استخدم رقم الهاتف أو اسم المستخدم أو البريد الإلكتروني</div>
+    <a class="back" href="index.html">← العودة إلى الصفحة الرئيسية</a>
+  </main>
+
+  <script>
+    document.querySelectorAll('.tabs .tab').forEach(t => {
+      t.addEventListener('click', () => {
+        document.querySelectorAll('.tabs .tab').forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+      });
+    });
+    document.querySelectorAll('.id-tabs .id-tab').forEach(t => {
+      t.addEventListener('click', () => {
+        document.querySelectorAll('.id-tabs .id-tab').forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
